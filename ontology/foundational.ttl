@@ -1,0 +1,51 @@
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlbase#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XML Base spine"@en ;
+    rdfs:comment """
+        Phase 1 spine for XML Base (Second Edition), 28 January 2009.
+        gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared. Classes are in ontology/base-uri.ttl.
+        Do not add a gufo:Kind of gufo:Object to give the spine a class.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        xmlbase:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+
+        Reference rows, fixed before any domain axiom. Queue edges are not imports.
+
+        XML 1.0. Appendix A cites "Extensible Markup Language (XML) 1.0" at the
+        undated latest-version IRI https://www.w3.org/TR/xml/. It does not name
+        26 November 2008. gUFO-XML models XML 1.0 Fifth Edition, 26 November 2008.
+        T2. Citation in ontology/citations.ttl. Not an import. Not a subclass.
+        "Latest version" does not make the edition strings match.
+
+        Namespaces in XML 1.0. Appendix A cites "Namespaces in XML 1.0" at the
+        undated latest-version IRI https://www.w3.org/TR/xml-names/. It does not
+        name 8 December 2009. This recommendation is dated 28 January 2009, before
+        that third edition. gUFO-XMLNS models Namespaces in XML 1.0 Third Edition,
+        8 December 2009. T2. Citation. Not an import. Not a subclass.
+        xml:base remains available to a processor that is not namespace-aware,
+        so a namespace-well-formed element is not the parent class.
+
+        RFC 3986 (2005). The base-URI value is a URI individual owned by
+        https://hiltonroscoe.com/ns/gufo/uri# in repository gufo-rfc3986-uri.
+        That repository has no ontology. T4. Citation. The value is recorded.
+        This ontology does not import that IRI and does not declare a URI class.
+
+        LEIRI. The bibliographic entry is the undated W3C Note. Citation only.
+        RFC 2119. Citation of the requirement-keyword specification. No class.
+    """@en .
+
+xmlbase:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

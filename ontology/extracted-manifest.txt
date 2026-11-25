@@ -1,0 +1,24 @@
+FILE references/REC-xmlbase-20090128.html
+SECTIONS
+xml-base-second-edition		 XML Base (Second Edition)
+w3c-recommendation-28-january-2009	xml-base-second-edition	 W3C Recommendation 28 January 2009
+abstract	xml-base-second-edition	 Abstract
+status-of-this-document	xml-base-second-edition	 Status of this Document
+table-of-contents	xml-base-second-edition	 Table of Contents
+appendices	table-of-contents	 Appendices
+1-introduction	xml-base-second-edition	 1 Introduction
+2-terminology	xml-base-second-edition	 2 Terminology
+dt-must	xml-base-second-edition	 3  xml:base  Attribute
+3-1-uri-reference-encoding-and-escaping	dt-must	 3.1 URI Reference Encoding and Escaping
+4-resolving-relative-uris	xml-base-second-edition	 4 Resolving Relative URIs
+4-1-relation-to-rfc-3986	4-resolving-relative-uris	 4.1 Relation to RFC 3986
+4-2-granularity-of-base-uri-information	4-resolving-relative-uris	 4.2 Granularity of base URI information
+4-3-matching-uris-with-base-uris	4-resolving-relative-uris	 4.3 Matching URIs with base URIs
+4-4-interpretation-of-same-document-references	4-resolving-relative-uris	 4.4 Interpretation of same-document references
+5-conformance	xml-base-second-edition	 5 Conformance
+a-references	xml-base-second-edition	 A References
+RFC2119	xml-base-second-edition	 B References (Non-Normative)
+XSLT	xml-base-second-edition	 C Impacts on Other Standards (Non-Normative)
+d-changes-since-the-first-edition-non-normative	xml-base-second-edition	 D Changes since the first edition (Non-Normative)
+PRODUCTIONS
+PROVISIONS

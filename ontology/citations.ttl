@@ -1,0 +1,62 @@
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation record. A reasoned spine does not import this module.
+# This module does not import XML, Namespaces, or https://hiltonroscoe.com/ns/gufo/uri#.
+# It declares no domain class and no URI class.
+
+<https://hiltonroscoe.com/ns/gufo/xmlbase#citations> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "XML Base citation record"@en ;
+    rdfs:comment """
+        Edition strings for the normative references of XML Base (Second Edition),
+        28 January 2009. citedEdition and modeledEdition differ for XML and for
+        Namespaces, so those ontologies are not imported. RFC 3986 has no ontology
+        at https://hiltonroscoe.com/ns/gufo/uri#, so that publication has no modeledBy.
+    """@en .
+
+xmlbase:citedXml a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0 as cited by XML Base"@en ;
+    cit:citedEdition "Extensible Markup Language (XML) 1.0. Undated latest version at https://www.w3.org/TR/xml/." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+
+xmlbase:citedNamespaces a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.0 as cited by XML Base"@en ;
+    cit:citedEdition "Namespaces in XML 1.0. Undated latest version at https://www.w3.org/TR/xml-names/." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" .
+
+xmlbase:citedRfc3986 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3986"@en ;
+    cit:citedEdition "RFC 3986: Uniform Resource Identifier (URI): Generic Syntax. Internet Engineering Task Force, 2005." ;
+    rdfs:comment "Owner IRI https://hiltonroscoe.com/ns/gufo/uri# in repository gufo-rfc3986-uri. That repository has no ontology. No modeledBy. No import."@en .
+
+xmlbase:citedLeiri a markup:ReferencedPublication ;
+    rdfs:label "Legacy extended IRIs"@en ;
+    cit:citedEdition "Legacy extended IRIs for XML resource identification. W3C Note. The bibliographic entry in XML Base is undated." ;
+    rdfs:comment "A W3C Note. Citation only. No LEIRI class is declared in this ontology."@en .
+
+xmlbase:citedRfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en ;
+    cit:citedEdition "RFC 2119: Key words for use in RFCs to Indicate Requirement Levels. Internet Engineering Task Force, 1997." .
+
+xmlbase:citedFirstEdition a markup:ReferencedPublication ;
+    rdfs:label "XML Base, 27 June 2001"@en ;
+    cit:citedEdition "XML Base. W3C Recommendation 27 June 2001." ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlbase#> ;
+    rdfs:comment "The first edition. This ontology models the Second Edition. The strings differ, so the first edition is not imported as if it were the pin."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlbase#> cit:modeledEdition "XML Base (Second Edition), 28 January 2009" .
+
+xmlbase:citedErrata a markup:Erratum ;
+    rdfs:label "XML Base errata"@en ;
+    cit:citedEdition "XML Base errata, published at https://www.w3.org/2001/06/xmlbase-errata." ;
+    markup:amends xmlbase:citedFirstEdition ;
+    rdfs:comment "Errata of the first edition. The Second Edition incorporates them. They are not a second language."@en .

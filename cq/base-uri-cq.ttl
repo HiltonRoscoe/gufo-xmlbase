@@ -1,0 +1,57 @@
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlbase#base-uri-cq> a owl:Ontology ;
+    dc:title "XML Base competency questions"@en ;
+    rdfs:comment "Positive entailments for the sample element, and a negative that the attribute is not the quality. An expected count of 0 is not used."@en .
+
+xmlbase:cq-base-uri-of-element a cq:Question ;
+    cq:id "base-uri-of-element" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        SELECT ?quality WHERE {
+            ?quality a xmlbase:BaseUri ;
+                gufo:inheresIn ?element .
+            ?element a xmlbase:XmlElement .
+        }
+        """ .
+
+xmlbase:cq-recommendation-defines-language a cq:Question ;
+    cq:id "recommendation-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        SELECT ?language WHERE {
+            xmlbase:secondEdition a markup:Recommendation ;
+                markup:defines ?language .
+            ?language a markup:FormalLanguage .
+        }
+        """ .
+
+xmlbase:cq-attribute-not-quality a cq:Question ;
+    cq:id "attribute-not-quality" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmlbase:XmlBaseAttribute ;
+    cq:right xmlbase:BaseUri .
+
+xmlbase:cq-attribute-is-not-the-quality a cq:Question ;
+    cq:id "attribute-individual-is-not-the-quality" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+        xmlbase:forbiddenBoth a xmlbase:XmlBaseAttribute, xmlbase:BaseUri .
+        """ .
