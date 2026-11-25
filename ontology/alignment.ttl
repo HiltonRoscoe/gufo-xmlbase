@@ -1,0 +1,24 @@
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T2 alignment. This module does not import the XML ontology or the Namespaces
+# ontology. markup:alignsWith is the markup property. It is not redeclared here.
+# A triple here is not rdfs:subClassOf.
+
+<https://hiltonroscoe.com/ns/gufo/xmlbase#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlbase#> ;
+    dc:title "XML Base alignment"@en ;
+    rdfs:comment """
+        Same idea, cited edition is not the modeled edition.
+        XML document, element, and attribute align with the Fifth Edition classes.
+        They are not subclasses. Namespaces is a citation only: this recommendation
+        allows a processor that is not namespace-aware, so no class here aligns
+        with a namespace-well-formed class.
+    """@en .
+
+xmlbase:XmlDocument markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Document> .
+xmlbase:XmlElement markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Element> .
+xmlbase:XmlBaseAttribute markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Attribute> .

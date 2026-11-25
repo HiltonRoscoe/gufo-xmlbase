@@ -1,0 +1,32 @@
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlbase#base-uri-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlbase#> ;
+    dc:title "XML Base examples"@en ;
+    rdfs:comment "One document, one element, one base URI quality of that element, and the attribute that indicates the quality. No URI individual is asserted."@en .
+
+xmlbase:secondEdition a markup:Recommendation ;
+    rdfs:label "XML Base (Second Edition)"@en ;
+    markup:defines xmlbase:xmlBaseLanguage .
+
+xmlbase:xmlBaseLanguage a xmlbase:XmlBaseLanguage .
+
+xmlbase:sampleDocument a xmlbase:XmlDocument ;
+    rdfs:label "sample document entity"@en .
+
+xmlbase:sampleElement a xmlbase:XmlElement ;
+    rdfs:label "sample element"@en .
+
+xmlbase:sampleBase a xmlbase:BaseUri ;
+    gufo:inheresIn xmlbase:sampleElement ;
+    rdfs:label "base URI of the sample element"@en .
+
+xmlbase:sampleAttribute a xmlbase:XmlBaseAttribute ;
+    gufo:inheresIn xmlbase:sampleElement ;
+    xmlbase:indicatesBaseUri xmlbase:sampleBase ;
+    rdfs:label "xml:base on the sample element"@en .

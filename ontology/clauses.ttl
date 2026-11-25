@@ -1,0 +1,99 @@
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlbase#clauses> a owl:Ontology ;
+    dc:title "XML Base clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration of XML Base (Second Edition), 28 January 2009. Numbers follow the recommendation. Extractor section ids are in docs/clause-map.md. Not part of the reasoned ontology."@en .
+
+xmlbase:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "xml:base Attribute" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xmlbase:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "Resolving Relative URIs" ;
+    cov:isLeaf false ;
+    cov:owningPhase "P2" .
+
+xmlbase:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xmlbase:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Terminology" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xmlbase:Clause-3-1 a cov:Clause ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseTitle "URI Reference Encoding and Escaping" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlbase:Clause-3 .
+
+xmlbase:Clause-4-1 a cov:Clause ;
+    cov:clauseNumber "4.1" ;
+    cov:clauseTitle "Relation to RFC 3986" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlbase:Clause-4 .
+
+xmlbase:Clause-4-2 a cov:Clause ;
+    cov:clauseNumber "4.2" ;
+    cov:clauseTitle "Granularity of base URI information" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlbase:Clause-4 .
+
+xmlbase:Clause-4-3 a cov:Clause ;
+    cov:clauseNumber "4.3" ;
+    cov:clauseTitle "Matching URIs with base URIs" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlbase:Clause-4 .
+
+xmlbase:Clause-4-4 a cov:Clause ;
+    cov:clauseNumber "4.4" ;
+    cov:clauseTitle "Interpretation of same-document references" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" ;
+    cov:parentClause xmlbase:Clause-4 .
+
+xmlbase:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "Conformance" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xmlbase:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ;
+    cov:clauseTitle "References" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xmlbase:Clause-B a cov:Clause ;
+    cov:clauseNumber "B" ;
+    cov:clauseTitle "References (Non-Normative)" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xmlbase:Clause-C a cov:Clause ;
+    cov:clauseNumber "C" ;
+    cov:clauseTitle "Impacts on Other Standards (Non-Normative)" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+xmlbase:Clause-D a cov:Clause ;
+    cov:clauseNumber "D" ;
+    cov:clauseTitle "Changes since the first edition (Non-Normative)" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
