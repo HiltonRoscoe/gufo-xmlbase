@@ -12,7 +12,7 @@ The pinned edition is XML Base (Second Edition), W3C Recommendation, 28 January 
 .\ci\gate.ps1
 ```
 
-The gate is the OWL 2 DL profile, HermiT consistency and coherence, gUFO SHACL, the competency catalog, and a coverage entry for every leaf. `cq/foundational-cq.ttl` is the question list. A negative is an inconsistency probe or an asserted `owl:disjointWith`. A phase passes only when all of them pass. The sibling checkout `../gufo-markup` supplies the markup import.
+The gate is the OWL 2 DL profile, HermiT consistency and coherence, gUFO SHACL, the competency catalog, and a coverage entry for every leaf. `cq/foundational-cq.ttl` is the question list. A negative is an inconsistency probe or an asserted `owl:disjointWith`. A phase passes only when all of them pass. The sibling checkout `../gufo-markup` supplies the markup import. `../gufo-rfc3986-uri` supplies the URI individual. The spine does not import `gufo-citation`. `ci/upstream.lock` pins `gufo-harness` at `5dcc208cdd1a5a9a20d4139408342d7806c3acdc` on master, not tag `v0.1.0`.
 
 Definitions in the Turtle are original wording. `xmlbase:specQuote` is declared and unused.
 
@@ -24,7 +24,7 @@ references/                    XML Base (Second Edition), 28 January 2009
 ontology/foundational.ttl      Phase 1 spine. Imports gUFO and markup. No domain class
 ontology/foundational-abox.ttl Phase 1 examples. Empty
 ontology/base-uri.ttl          Phase 2. Base URI quality, bearers, and the xml:base attribute
-ontology/base-uri-abox.ttl     One element, its base URI quality, and the attribute
+ontology/base-uri-abox.ttl     The value module. Imports the URI ontology and states uri:sampleUri
 ontology/alignment.ttl         alignsWith for the document, the element, and the attribute
 ontology/citations.ttl         Edition record. Not imported by the spine
 ontology/clauses.ttl           Leaf manifest

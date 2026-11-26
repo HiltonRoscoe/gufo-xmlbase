@@ -62,6 +62,11 @@ class FoundationalGateTest {
             assertFalse(text.contains("xmlbase:Document"), relative);
         }
         assertFalse(Files.exists(ROOT.resolve("ontology/smoke-test.ttl")));
+        String spineText = Files.readString(ROOT.resolve("ontology/foundational.ttl"), StandardCharsets.UTF_8);
+        assertFalse(spineText.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/citation#>"),
+                "the reasoned spine does not import gufo-citation");
+        assertFalse(spineText.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/uri#>"),
+                "the reasoned spine does not import the URI ontology");
 
         var editions = editionFiles();
         String clauses = Files.readString(ROOT.resolve("ontology/clauses.ttl"), StandardCharsets.UTF_8);

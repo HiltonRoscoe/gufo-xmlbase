@@ -17,7 +17,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Citation record. Loaded on its own so a differing edition is not an import.
- * XML 1.0 and Namespaces stay at T2. RFC 3986 has no ontology, so it has no modeledBy.
+ * XML 1.0 and Namespaces stay at T2. The URI value is imported by the base-URI
+ * example module, not by this record and not by the spine.
  */
 class CitationGateTest {
 
