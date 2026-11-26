@@ -33,10 +33,15 @@
         xml:base remains available to a processor that is not namespace-aware,
         so a namespace-well-formed element is not the parent class.
 
-        RFC 3986 (2005). The base-URI value is a URI individual owned by
-        https://hiltonroscoe.com/ns/gufo/uri# in repository gufo-rfc3986-uri.
-        That repository has no ontology. T4. Citation. The value is recorded.
-        This ontology does not import that IRI and does not declare a URI class.
+        RFC 3986 (January 2005). Appendix A cites "RFC 3986: Uniform Resource
+        Identifier (URI): Generic Syntax", Internet Engineering Task Force, 2005.
+        https://hiltonroscoe.com/ns/gufo/uri# models that same RFC, STD 66,
+        January 2005. T5, same construct for the value. The value is the URI
+        individual https://hiltonroscoe.com/ns/gufo/uri#sampleUri.
+        ontology/base-uri-abox.ttl imports that ontology and states the value
+        on xmlbase:hasBaseUriValue. This spine does not import that IRI.
+        This ontology does not declare a URI class and does not subclass
+        https://hiltonroscoe.com/ns/gufo/uri#URI. xmlbase:BaseUri stays a quality.
 
         LEIRI. The bibliographic entry is the undated W3C Note. Citation only.
         RFC 2119. Citation of the requirement-keyword specification. No class.

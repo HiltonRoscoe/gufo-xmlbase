@@ -1,14 +1,30 @@
 @prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
 @prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
 @prefix gufo: <http://purl.org/nemo/gufo#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
+# This is the only module that imports the URI ontology. It states the value.
+# It does not declare a URI class. xmlbase:BaseUri is not a subclass of uri:URI.
+
 <https://hiltonroscoe.com/ns/gufo/xmlbase#base-uri-abox> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/xmlbase#> ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uri#> ;
     dc:title "XML Base examples"@en ;
-    rdfs:comment "One document, one element, one base URI quality of that element, and the attribute that indicates the quality. No URI individual is asserted."@en .
+    rdfs:comment """
+        One document, one element, one base URI quality of that element,
+        the attribute that indicates the quality, and the URI individual that
+        is the quality's value. The individual is uri:sampleUri, owned by
+        https://hiltonroscoe.com/ns/gufo/uri#. This module imports that ontology.
+        The spine does not. No URI class is declared here.
+    """@en .
+
+# Repeated from ontology/base-uri.ttl so the assertions below are object-property
+# assertions. The domain, the subproperty axiom, and the labels stay in that module.
+xmlbase:hasBaseUriValue a owl:ObjectProperty .
+xmlbase:indicatesBaseUri a owl:ObjectProperty .
 
 xmlbase:secondEdition a markup:Recommendation ;
     rdfs:label "XML Base (Second Edition)"@en ;
@@ -24,7 +40,12 @@ xmlbase:sampleElement a xmlbase:XmlElement ;
 
 xmlbase:sampleBase a xmlbase:BaseUri ;
     gufo:inheresIn xmlbase:sampleElement ;
+    xmlbase:hasBaseUriValue uri:sampleUri ;
     rdfs:label "base URI of the sample element"@en .
+
+# The value is their URI individual. The quality is not that individual.
+xmlbase:hasBaseUriValue rdfs:range uri:URI .
+xmlbase:BaseUri owl:disjointWith uri:URI .
 
 xmlbase:sampleAttribute a xmlbase:XmlBaseAttribute ;
     gufo:inheresIn xmlbase:sampleElement ;

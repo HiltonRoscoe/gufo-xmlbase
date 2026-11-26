@@ -6,8 +6,8 @@
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 # Citation record. A reasoned spine does not import this module.
-# This module does not import XML, Namespaces, or https://hiltonroscoe.com/ns/gufo/uri#.
-# It declares no domain class and no URI class.
+# This module does not import XML, Namespaces, the spine, or https://hiltonroscoe.com/ns/gufo/uri#.
+# It declares no domain class and no URI class. The value import is ontology/base-uri-abox.ttl.
 
 <https://hiltonroscoe.com/ns/gufo/xmlbase#citations> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
@@ -15,8 +15,9 @@
     rdfs:comment """
         Edition strings for the normative references of XML Base (Second Edition),
         28 January 2009. citedEdition and modeledEdition differ for XML and for
-        Namespaces, so those ontologies are not imported. RFC 3986 has no ontology
-        at https://hiltonroscoe.com/ns/gufo/uri#, so that publication has no modeledBy.
+        Namespaces, so those ontologies are not imported. RFC 3986 is the same
+        document as https://hiltonroscoe.com/ns/gufo/uri#. The value is stated in
+        ontology/base-uri-abox.ttl, which imports that ontology. This module does not.
     """@en .
 
 xmlbase:citedXml a markup:ReferencedPublication ;
@@ -36,7 +37,7 @@ xmlbase:citedNamespaces a markup:ReferencedPublication ;
 xmlbase:citedRfc3986 a markup:ReferencedPublication ;
     rdfs:label "RFC 3986"@en ;
     cit:citedEdition "RFC 3986: Uniform Resource Identifier (URI): Generic Syntax. Internet Engineering Task Force, 2005." ;
-    rdfs:comment "Owner IRI https://hiltonroscoe.com/ns/gufo/uri# in repository gufo-rfc3986-uri. That repository has no ontology. No modeledBy. No import."@en .
+    rdfs:comment "The bibliographic entry names RFC 3986, 2005. https://hiltonroscoe.com/ns/gufo/uri# models that same RFC, January 2005. ontology/base-uri-abox.ttl imports it and states the URI individual. This module does not import it and does not declare a URI class."@en .
 
 xmlbase:citedLeiri a markup:ReferencedPublication ;
     rdfs:label "Legacy extended IRIs"@en ;

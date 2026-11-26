@@ -15,8 +15,8 @@ xmlbase:Coverage-1 a cov:ClauseCoverage ;
 
 xmlbase:Coverage-2 a cov:ClauseCoverage ;
     cov:clauseNumber "2" ;
-    cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "Base URI and relative URI are RFC 3986 terms. The URI individual is owned by https://hiltonroscoe.com/ns/gufo/uri# in repository gufo-rfc3986-uri, which has no ontology. This ontology does not declare a URI class and does not assert a URI individual. xmlbase:hasBaseUriValue is reserved for that individual." .
+    cov:status "encoded" ;
+    cov:addressedBy xmlbase:hasBaseUriValue .
 
 xmlbase:Coverage-3 a cov:ClauseCoverage ;
     cov:clauseNumber "3" ;
@@ -31,7 +31,7 @@ xmlbase:Coverage-3-1 a cov:ClauseCoverage ;
 xmlbase:Coverage-4-1 a cov:ClauseCoverage ;
     cov:clauseNumber "4.1" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "The four-level priority is the RFC 3986 retrieval algorithm. The URI owner https://hiltonroscoe.com/ns/gufo/uri# has no ontology, so the priority is not restated as a class." .
+    cov:nonAxiomatizationRationale "The four-level priority is the RFC 3986 retrieval algorithm. OWL 2 DL does not state that ordered retrieval, so the priority is not a class of this ontology." .
 
 xmlbase:Coverage-4-2 a cov:ClauseCoverage ;
     cov:clauseNumber "4.2" ;
@@ -41,12 +41,12 @@ xmlbase:Coverage-4-2 a cov:ClauseCoverage ;
 xmlbase:Coverage-4-3 a cov:ClauseCoverage ;
     cov:clauseNumber "4.3" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "The base URI that applies depends on where a relative URI reference sits. The relative URI is an individual of https://hiltonroscoe.com/ns/gufo/uri#, and that ontology is absent, so the case split is not an OWL restriction." .
+    cov:nonAxiomatizationRationale "The base URI that applies depends on where a relative URI reference sits. That case split is a walk of syntactic position, and OWL 2 DL does not state it. The relative URI is an individual of https://hiltonroscoe.com/ns/gufo/uri#URI." .
 
 xmlbase:Coverage-4-4 a cov:ClauseCoverage ;
     cov:clauseNumber "4.4" ;
     cov:status "recorded" ;
-    cov:nonAxiomatizationRationale "Same-document references are an RFC 3986 comparison, and an empty xml:base value does not reset the base URI. The comparison needs URI individuals from https://hiltonroscoe.com/ns/gufo/uri#, which has no ontology." .
+    cov:nonAxiomatizationRationale "Same-document references are an RFC 3986 comparison, and an empty xml:base value does not reset the base URI. OWL 2 DL does not state that character comparison." .
 
 xmlbase:Coverage-5 a cov:ClauseCoverage ;
     cov:clauseNumber "5" ;

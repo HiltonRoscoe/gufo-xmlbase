@@ -9,8 +9,8 @@
 
 # Reference rows are in the spine comment and in docs/clause-map.md.
 # This module does not import XML, Namespaces, or https://hiltonroscoe.com/ns/gufo/uri#.
-# It does not declare a URI class and does not assert a URI individual.
-# The value of a base URI is recorded on clause 2.
+# It does not declare a URI class. The value is stated in ontology/base-uri-abox.ttl,
+# which is the module that imports the URI ontology.
 
 <https://hiltonroscoe.com/ns/gufo/xmlbase#base-uri> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/xmlbase#> ;
@@ -93,7 +93,7 @@ xmlbase:BaseUri a owl:Class , gufo:Kind ;
     rdfs:label "base URI"@en ;
     skos:definition "A base URI quality that inheres in one document entity, one element, or one external entity."@en ;
     cov:clauseNumber "4.2" ;
-    rdfs:comment "Particular: quality. Stereotype: gufo:Kind. The value is a URI individual owned by https://hiltonroscoe.com/ns/gufo/uri# (repository gufo-rfc3986-uri). That repository has no ontology, so this module does not declare a URI class, does not import that IRI, and does not assert a URI individual. xmlbase:hasBaseUriValue is the relation reserved for that individual. The ancestor walk that determines which quality is in scope is outside OWL 2 DL and is recorded on clauses 4.1, 4.3, and 4.4."@en .
+    rdfs:comment "Particular: quality. Stereotype: gufo:Kind. The value is the URI individual https://hiltonroscoe.com/ns/gufo/uri#sampleUri. ontology/base-uri-abox.ttl imports https://hiltonroscoe.com/ns/gufo/uri# and states that value. This module does not import that IRI, does not declare a URI class, and does not subclass https://hiltonroscoe.com/ns/gufo/uri#URI. The ancestor walk that determines which quality is in scope is outside OWL 2 DL and is recorded on clauses 4.1, 4.3, and 4.4."@en .
 
 xmlbase:hasBaseUriValue a owl:ObjectProperty ;
     rdfs:subPropertyOf gufo:hasReifiedQualityValue ;
@@ -101,7 +101,7 @@ xmlbase:hasBaseUriValue a owl:ObjectProperty ;
     rdfs:label "has base URI value"@en ;
     skos:definition "Relates a base URI quality to the URI individual that is its value."@en ;
     cov:clauseNumber "2" ;
-    rdfs:comment "The value individual is owned by https://hiltonroscoe.com/ns/gufo/uri#. No range class is declared here, and no value individual is asserted."@en .
+    rdfs:comment "Subproperty of gufo:hasReifiedQualityValue. The value individual https://hiltonroscoe.com/ns/gufo/uri#sampleUri, and the range https://hiltonroscoe.com/ns/gufo/uri#URI, are stated in ontology/base-uri-abox.ttl. This module does not declare a URI class."@en .
 
 xmlbase:XmlBaseAttribute a owl:Class , gufo:Kind ;
     rdfs:subClassOf gufo:IntrinsicMode ;

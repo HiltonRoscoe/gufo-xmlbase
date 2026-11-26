@@ -1,4 +1,5 @@
 @prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
 @prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
 @prefix gufo: <http://purl.org/nemo/gufo#> .
 @prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
@@ -8,7 +9,7 @@
 
 <https://hiltonroscoe.com/ns/gufo/xmlbase#base-uri-cq> a owl:Ontology ;
     dc:title "XML Base competency questions"@en ;
-    rdfs:comment "Positive entailments for the sample element, and a negative that the attribute is not the quality. An expected count of 0 is not used."@en .
+    rdfs:comment "Positive entailments for the sample element and its URI value, and negatives that the attribute is not the quality and that the quality is not a URI. An expected count of 0 is not used."@en .
 
 xmlbase:cq-base-uri-of-element a cq:Question ;
     cq:id "base-uri-of-element" ;
@@ -40,6 +41,21 @@ xmlbase:cq-recommendation-defines-language a cq:Question ;
         }
         """ .
 
+xmlbase:cq-base-uri-value a cq:Question ;
+    cq:id "base-uri-value" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#>
+        PREFIX uri: <https://hiltonroscoe.com/ns/gufo/uri#>
+        SELECT ?value WHERE {
+            xmlbase:sampleBase a xmlbase:BaseUri ;
+                xmlbase:hasBaseUriValue ?value .
+            ?value a uri:URI .
+        }
+        """ .
+
 xmlbase:cq-attribute-not-quality a cq:Question ;
     cq:id "attribute-not-quality" ;
     cq:polarity "negative" ;
@@ -54,4 +70,21 @@ xmlbase:cq-attribute-is-not-the-quality a cq:Question ;
     cq:probe """
         @prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
         xmlbase:forbiddenBoth a xmlbase:XmlBaseAttribute, xmlbase:BaseUri .
+        """ .
+
+xmlbase:cq-quality-not-uri a cq:Question ;
+    cq:id "base-uri-quality-not-uri" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmlbase:BaseUri ;
+    cq:right uri:URI .
+
+xmlbase:cq-quality-individual-not-uri a cq:Question ;
+    cq:id "base-uri-individual-not-uri" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+        @prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+        xmlbase:forbiddenQualityIsUri a xmlbase:BaseUri, uri:URI .
         """ .
